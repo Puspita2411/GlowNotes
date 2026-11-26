@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlowNotes – Skincare routine log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF9FB; --surface:#FFFFFF; --ink:#361E27; --muted:#7A5A66; --line:#F3DCE4;
+  --accent:#C85A7C; --accent-deep:#A64262; --accent-soft:#FDECF2; --blush:#F9DCE6;
+  --am:#9A5B13; --am-bg:#FFF0D6; --pm:#6B3FA0; --pm-bg:#F2EAFF;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#FFF6F9 0%,#FFFFFF 32%,#FFF8FA 100%);color:var(--ink);font:400 16px/1.55 var(--sans);min-height:100vh}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+.topnav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topnav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:1rem}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#FDE4EE 0%,#F7C6D8 100%);border:1px solid #EAB5C8;display:grid;place-items:center;color:var(--accent-deep);box-shadow:0 4px 12px rgba(200,90,124,.12)}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.88rem;font-weight:500;padding:6px 12px;border-radius:999px;transition:background .15s,color .15s}
+.nav-links a:hover{background:var(--accent-soft);color:var(--accent-deep)}
+
+header{padding:44px 0 34px;border-bottom:1px solid var(--line);background:radial-gradient(circle at top right,rgba(252,216,229,.55),transparent 58%)}
+.hero-box{display:inline-flex;align-items:center;background:linear-gradient(135deg,#FFE8F0 0%,#FAD2E1 100%);border:1px solid #E9B3C7;border-radius:16px;padding:10px 22px;box-shadow:0 8px 22px rgba(200,90,124,.12)}
+h1{font:600 clamp(1.45rem,2.8vw,2.05rem)/1.1 var(--serif);letter-spacing:-.02em;color:var(--accent-deep)}
+.sub{color:var(--muted);margin-top:12px;max-width:46ch}
+.stats{display:flex;gap:24px;margin-top:26px;flex-wrap:wrap}
+.stats div{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 22px;min-width:140px;box-shadow:0 6px 20px rgba(200,90,124,.06)}
+.stats b{font:600 1.85rem/1 var(--serif);color:var(--accent-deep)}
+.stats span{font-size:.84rem;color:var(--muted);margin-top:6px}
+
+.bar{background:rgba(255,249,251,.92);border-bottom:1px solid var(--line);padding:14px 0;scroll-margin-top:72px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.tabs{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface);padding:3px;gap:2px}
+.tabs button{border:0;background:none;padding:7px 15px;border-radius:999px;font:500 .88rem var(--sans);color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+.tabs button:hover{color:var(--accent-deep);background:var(--accent-soft)}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#FFFFFF}
+.pills{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.pills button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font:500 .83rem var(--sans);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.pills button:hover{border-color:#E5B5C5;background:var(--accent-soft)}
+.pills button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-deep)}
+input[type=search]{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:400 .9rem var(--sans);width:230px;background:var(--surface);color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input[type=search]::placeholder{color:#A38590}
+input[type=search]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,90,124,.14)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+main{padding:32px 0 72px;scroll-margin-top:72px}
+.count{color:var(--muted);font-size:.9rem;margin-bottom:18px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(180,82,114,.06);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(180,82,114,.11);border-color:#E7BAC9}
+.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#FFF2F6 0%,#FCE3EC 100%);display:grid;place-items:center;color:var(--accent)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);font-weight:500}
+.badge{padding:3px 10px;border-radius:999px;font-weight:600;font-size:.75rem}
+.AM{background:var(--am-bg);color:var(--am)} .PM{background:var(--pm-bg);color:var(--pm)} .Both{background:var(--accent-soft);color:var(--accent-deep)}
+h2{font:600 1.25rem/1.25 var(--serif);color:var(--ink)}
+.brand{color:var(--muted);font-size:.92rem;margin-top:-4px;font-weight:500}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:.78rem;background:#FFF6F9;border:1px solid #F2D6E0;border-radius:999px;padding:2px 10px;color:var(--accent-deep)}
+.note{font-size:.93rem;color:var(--ink);margin-top:auto;padding-top:10px;border-top:1px dashed #F3DCE4}
+.state{padding:56px 0;color:var(--muted);text-align:center}
+.demo{background:#FFF0F5;border-bottom:1px solid #F5CEDB;font-size:.85rem;padding:8px 0;color:#7C2D48}
+.skel{height:340px;background:linear-gradient(90deg,#FCEEF3 25%,#FFF8FA 50%,#FCEEF3 75%);background-size:200% 100%;animation:s 1.4s infinite;border-radius:16px}
+@keyframes s{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skel,.card,.tabs button,.pills button,input[type=search],.nav-links a{animation:none;transition:none}}
+@media (max-width:600px){input[type=search]{width:100%}.bar .wrap{gap:10px}.stats{gap:12px}}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Primary navigation">
+  <div class="wrap">
+    <a class="brand-link" href="#top">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
+          <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
+        </svg>
+      </span>
+      <span>GlowNotes</span>
+    </a>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#filters">Filters</a>
+      <a href="#routine-products">Products</a>
+    </div>
+  </div>
+</nav>
+
+<div id="demo" class="demo" hidden><div class="wrap">Showing sample data. Add your Sanity project ID in the CONFIG block of this file to load your own content.</div></div>
+<header id="top"><div class="wrap">
+  <div class="hero-box">
+    <h1>GlowNotes</h1>
+  </div>
+  <p class="sub">A personal skincare routine and product log, managed in a headless CMS.</p>
+  <div class="stats" id="overview" aria-live="polite">
+    <div><b id="sTotal">–</b><span>Active products</span></div>
+    <div><b id="sAM">–</b><span>Morning steps</span></div>
+    <div><b id="sPM">–</b><span>Night steps</span></div>
+  </div>
+</div></header>
+
+<div class="bar" id="filters"><div class="wrap">
+  <div class="tabs" role="group" aria-label="Routine time">
+    <button data-time="All" aria-pressed="true">All</button>
+    <button data-time="AM" aria-pressed="false">Morning</button>
+    <button data-time="PM" aria-pressed="false">Night</button>
+  </div>
+  <div class="pills" id="pills" role="group" aria-label="Skin concern"></div>
+  <input type="search" id="q" placeholder="Search product or brand" aria-label="Search product or brand">
+</div></div>
+
+<main id="routine-products"><div class="wrap">
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+</div></main>
+
+<script>
+/* ---------- CONFIG: paste your Sanity values here ---------- */
+const CONFIG = { projectId: "9feczajv", dataset: "production", apiVersion: "2024-01-01" };
+/* ----------------------------------------------------------- */
+
+const QUERY = `*[_type=="routineItem" && isActive==true] | order(stepOrder asc){
+  _id, productName, brand, routineTime, stepOrder, concerns, usageNotes,
+  "imageUrl": productImage.asset->url
+}`;
+const STEP_LABELS = {1:"Cleanser",2:"Treatment",3:"Moisturizer",4:"Sunscreen"};
+const SAMPLE = [
+ {_id:"1",productName:"Gentle Foaming Cleanser",brand:"Cetaphil",routineTime:"Both",stepOrder:1,concerns:["Dry Skin"],usageNotes:"Massage on damp skin for 30 seconds, then rinse with lukewarm water."},
+ {_id:"2",productName:"10% Vitamin C Serum",brand:"Minimalist",routineTime:"AM",stepOrder:2,concerns:["Hyperpigmentation"],usageNotes:"Apply on clean, damp skin. Always follow with sunscreen."},
+ {_id:"3",productName:"Niacinamide 10% Serum",brand:"The Derma Co",routineTime:"PM",stepOrder:2,concerns:["Hyperpigmentation","Barrier Repair"],usageNotes:"Use 3–4 drops. Skip on nights you use an exfoliant."},
+ {_id:"4",productName:"Hydrating Ceramide Moisturizer",brand:"Cetaphil",routineTime:"Both",stepOrder:3,concerns:["Hydration","Barrier Repair"],usageNotes:"Apply a pea-sized amount to face and neck."},
+ {_id:"5",productName:"Lightweight Sunscreen SPF 50",brand:"Minimalist",routineTime:"AM",stepOrder:4,concerns:["Hydration"],usageNotes:"Two finger-lengths. Reapply every two to three hours outdoors."}
+];
+
+const state = { items:[], time:"All", concern:"All", q:"" };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const timeLabel = t => t==="AM" ? "Morning" : t==="PM" ? "Night" : "Morning + Night";
+
+async function load(){
+  if (!CONFIG.projectId || CONFIG.projectId === "YOUR_PROJECT_ID"){ $("demo").hidden = false; return SAMPLE; }
+  const url = `https://${CONFIG.projectId}.api.sanity.io/v${CONFIG.apiVersion}/data/query/${CONFIG.dataset}?query=${encodeURIComponent(QUERY)}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("Request failed (" + res.status + ")");
+  return (await res.json()).result;
+}
+
+function renderStats(){
+  const a = state.items;
+  $("sTotal").textContent = a.length;
+  $("sAM").textContent = a.filter(i => i.routineTime!=="PM").length;
+  $("sPM").textContent = a.filter(i => i.routineTime!=="AM").length;
+}
+function renderPills(){
+  const all = ["All", ...new Set(state.items.flatMap(i => i.concerns || []))];
+  $("pills").innerHTML = all.map(c =>
+    `<button data-c="${esc(c)}" aria-pressed="${c===state.concern}">${esc(c)}</button>`).join("");
+}
+const placeholder = `<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 3h6v3H9zM8 6h8l1 4v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10z"/></svg>`;
+
+function renderGrid(){
+  const q = state.q.trim().toLowerCase();
+  const list = state.items.filter(i =>
+    (state.time==="All" || i.routineTime===state.time || i.routineTime==="Both") &&
+    (state.concern==="All" || (i.concerns||[]).includes(state.concern)) &&
+    (!q || (i.productName+" "+i.brand).toLowerCase().includes(q)));
+  $("count").textContent = `${list.length} ${list.length===1?"product":"products"}`;
+  if (!list.length){ $("grid").innerHTML = `<p class="state" style="grid-column:1/-1">No products match these filters. Clear the search or pick another concern.</p>`; return; }
+  $("grid").innerHTML = list.map(i => `
+    <article class="card">
+      <div class="thumb">${i.imageUrl ? `<img src="${esc(i.imageUrl)}?w=640&auto=format" alt="${esc(i.productName)}" loading="lazy">` : placeholder}</div>
+      <div class="body">
+        <div class="meta"><span>Step ${esc(i.stepOrder)}${STEP_LABELS[i.stepOrder] ? " · " + STEP_LABELS[i.stepOrder] : ""}</span>
+          <span class="badge ${esc(i.routineTime)}">${timeLabel(i.routineTime)}</span></div>
+        <h2>${esc(i.productName)}</h2>
+        <p class="brand">${esc(i.brand)}</p>
+        <div class="tags">${(i.concerns||[]).map(c => `<span>${esc(c)}</span>`).join("")}</div>
+        <p class="note">${esc(i.usageNotes)}</p>
+      </div>
+    </article>`).join("");
+}
+
+document.querySelector(".tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  state.time = b.dataset.time;
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-pressed", x===b));
+  renderGrid();
+});
+$("pills").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  state.concern = b.dataset.c; renderPills(); renderGrid();
+});
+$("q").addEventListener("input", e => { state.q = e.target.value; renderGrid(); });
+
+load().then(items => { state.items = items; renderStats(); renderPills(); renderGrid(); })
+.catch(err => {
+  $("grid").innerHTML = `<p class="state" style="grid-column:1/-1">Couldn’t load products (${esc(err.message)}). Check your project ID and that this site’s address is added under CORS origins in Sanity.</p>`;
+});
+</script>
+</body>
+</html>
